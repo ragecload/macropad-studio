@@ -1,0 +1,28 @@
+{
+  "name": "macropad-studio",
+  "productName": "MacroPad Studio",
+  "version": "1.0.0",
+  "description": "Programmer les mini claviers macro CH57x (USB 1189:8840) sur Windows, macOS et Linux",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node test/protocol.test.js",
+    "dist": "electron-builder",
+    "dist:win": "electron-builder --win",
+    "dist:mac": "electron-builder --mac",
+    "dist:linux": "electron-builder --linux"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.0.0"
+  },
+  "build": {
+    "appId": "com.rageclic.macropadstudio",
+    "productName": "MacroPad Studio",
+    "files": ["main.js", "src/**/*", "build/icon.png"],
+    "icon": "build/icon.png",
+    "mac": { "category": "public.app-category.utilities", "target": ["dmg"] },
+    "win": { "target": ["nsis", "portable"] },
+    "linux": { "target": ["AppImage", "deb"], "category": "Utility" }
+  }
+}

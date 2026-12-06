@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'">
+<title>MacroPad Studio</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <span id="status" class="status off">● Pad non connecté</span>
+  <span class="spacer"></span>
+  <select id="layer" hidden></select>
+  <button id="rotate" title="Faire pivoter la grille des touches">⟳ Orientation</button>
+  <button id="importBtn">Importer</button>
+  <button id="exportBtn">Exporter</button>
+  <button id="settingsBtn">Réglages</button>
+</header>
+<main>
+  <section id="pad"></section>
+  <aside id="editor"></aside>
+</main>
+<footer id="bar">Prêt</footer>
+
+<dialog id="settings">
+  <form method="dialog">
+    <h3>Disposition de votre pad</h3>
+    <label>Touches <input type="number" id="sButtons" min="1" max="15"></label>
+    <label>Colonnes <input type="number" id="sColumns" min="1" max="6"></label>
+    <label>Encodeurs <input type="number" id="sKnobs" min="0" max="3"></label>
+    <label>Couches <input type="number" id="sLayers" min="1" max="3"></label>
+    <label>Orientation <select id="sOrient"></select></label>
+    <h3>Rétroéclairage <small id="ledLayer"></small></h3>
+    <label>Mode <select id="sLedMode"></select></label>
+    <label>Couleur <select id="sLedColor"></select></label>
+    <h3>Avancé</h3>
+    <label class="check"><input type="checkbox" id="sFull"> Trame de 65 octets (si l’envoi standard n’a aucun effet)</label>
+    <div class="row"><button value="ok">OK</button></div>
+  </form>
+</dialog>
+<input type="file" id="file" accept="application/json" hidden>
+<script src="protocol.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

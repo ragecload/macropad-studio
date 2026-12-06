@@ -1,0 +1,2 @@
+# Autorise l'accès au macropad CH57x (1189:8840) sans être root.
+KERNEL=="hidraw*", ATTRS{idVendor}=="1189", ATTRS{idProduct}=="8840", MODE="0666", TAG+="uaccess"
